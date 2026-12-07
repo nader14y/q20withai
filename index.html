@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e8eee7">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; font-src 'self'; base-uri 'self'">
+  <script src="static/pages-shim.js"></script>
+  <title>بیست سؤالی</title>
+  <link rel="icon" type="image/svg+xml" href="static/favicon.svg">
+  <link rel="stylesheet" href="static/style.css">
+  <script src="static/vendor/gsap.min.js" defer></script>
+  <script src="static/voice.js" defer></script>
+  <script src="static/app.js" defer></script>
+  <script type="module" src="static/fx.js"></script>
+</head>
+<body>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="shell">
+    <header class="top">
+      <a class="brand" href="./" aria-label="بیست سؤالی"><span class="logo" aria-hidden="true">؟</span><span>بیست سؤالی<small>۲۰ QUESTIONS</small></span></a>
+      <dl class="stats" aria-label="وضعیت بازی">
+        <div><dt>پرسش‌های مانده</dt><dd><span id="stat-left">۲۰</span></dd></div>
+        <div><dt>پرسیده‌شده</dt><dd><span id="stat-asked">۰</span></dd></div>
+        <div><dt>دسته</dt><dd><span id="category">—</span></dd></div>
+        <div><dt>موتور</dt><dd><span id="engine" class="engine" title="موتوری که جواب می‌دهد"></span></dd></div>
+      </dl>
+    </header>
+
+    <main>
+      <section id="start" class="board start" aria-label="شروع">
+        <div class="gauge-card">
+          <div class="ring" aria-hidden="true"><svg viewBox="0 0 240 240"><circle class="ring-bg" cx="120" cy="120" r="104"/><circle class="ring-fg" cx="120" cy="120" r="104" stroke-dasharray="653.5" stroke-dashoffset="0"/></svg>
+            <div class="ring-text"><small>آماده‌ای؟</small><b>۲۰</b><span>پرسش بله/خیر</span></div></div>
+          <h1>یک چیز در ذهن من است</h1>
+          <p class="lead">با <b>حداکثر ۲۰ پرسش</b> پیدایش کن. تایپ کن یا <b>بگو</b>؛ هر وقت مطمئن شدی، اسمش را بگو.</p>
+          <p class="label">دسته را انتخاب کن</p>
+          <div id="categories" class="chips" role="group" aria-label="دسته"></div>
+          <button id="new-game" class="primary" type="button">شروع بازی</button>
+          <p id="start-error" class="error" role="alert"></p>
+        </div>
+      </section>
+
+      <section id="play" class="board play" aria-label="بازی" hidden>
+        <aside class="side">
+          <div class="card info">
+            <p class="label">پیشرفت</p>
+            <div id="meter" class="meter" role="img" aria-label="پرسش‌های باقی‌مانده"></div>
+            <p class="remaining"><span id="remaining"></span></p>
+          </div>
+          <div class="card voice">
+            <p class="label">ورودی صوتی</p>
+            <div class="wave" aria-hidden="true"></div>
+            <p id="voice-hint" class="hint"></p>
+            <details class="opts">
+              <summary>تنظیم‌های صدا</summary>
+              <label><input type="checkbox" id="auto-send"> بعد از گفتن، خودکار بفرست</label>
+              <label><input type="checkbox" id="speak"> جواب را با صدا بخوان</label>
+              <p class="hint">تشخیص گفتار را خود مرورگر انجام می‌دهد و ممکن است صدا را به سرویس‌های مرورگر بفرستد.</p>
+            </details>
+          </div>
+          <button id="giveup" class="ghost" type="button">تسلیم می‌شوم</button>
+        </aside>
+
+        <div class="gauge-card center">
+          <div class="ring" aria-hidden="true"><svg viewBox="0 0 240 240"><circle class="ring-bg" cx="120" cy="120" r="104"/><circle id="ring" class="ring-fg" cx="120" cy="120" r="104" stroke-dasharray="653.5" stroke-dashoffset="0"/></svg>
+            <div class="ring-text"><small>پرسش مانده</small><b id="ring-num">۲۰</b><span id="ring-sub">از ۲۰</span></div></div>
+          <form id="ask-form" class="ask" autocomplete="off">
+            <div class="mode" role="radiogroup" aria-label="نوع پیام">
+              <label><input type="radio" name="mode" value="question" checked><span>پرسش</span></label>
+              <label><input type="radio" name="mode" value="guess"><span>حدس نهایی</span></label>
+            </div>
+            <div class="row">
+              <input id="text" name="text" maxlength="200" aria-label="پرسش یا حدس" placeholder="مثلاً: آیا جاندار است؟">
+              <button id="mic" class="mic" type="button" aria-pressed="false" aria-label="گفتن با میکروفون" data-state="idle">🎤</button>
+              <button id="send" class="primary" type="submit">بپرس</button>
+            </div>
+          </form>
+          <p id="error" class="error" role="alert"></p>
+        </div>
+
+        <aside class="panel" aria-label="پرسش‌ها و جواب‌ها">
+          <div class="panel-head"><h2>گفت‌وگو</h2><span class="pill">زنده</span></div>
+          <ol id="log" class="log" role="log" aria-live="polite" aria-label="پرسش‌ها و جواب‌ها"></ol>
+          <p id="note" class="note" aria-live="polite"></p>
+        </aside>
+      </section>
+
+      <section id="end" class="board end" aria-label="پایان" hidden>
+        <div class="gauge-card">
+          <h2 id="end-title"></h2>
+          <p id="end-secret" class="secret"></p>
+          <p class="label">درباره‌ی آن:</p>
+          <ul id="end-facts" class="facts"></ul>
+          <button id="again" class="primary" type="button">بازی تازه</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
