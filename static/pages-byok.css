@@ -1,0 +1,8 @@
+.byok { margin: 18px auto 0; max-width: 520px; text-align: right; font-size: 14px; color: #3d4a3f; }
+.byok summary { cursor: pointer; font-weight: 700; }
+.byok p { margin: 8px 0; line-height: 1.8; }
+.byok input[type=password] { width: 100%; padding: 10px 12px; border: 1px solid #aeb9ae; border-radius: 10px; font: inherit; background: #fff; }
+.byok label { display: block; margin: 8px 0; }
+.byok-actions { display: flex; gap: 8px; }
+.byok button { padding: 8px 16px; border: 0; border-radius: 10px; background: #34493b; color: #fff; font: inherit; cursor: pointer; }
+.byok button#byok-clear { background: #8a3b3b; }
